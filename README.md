@@ -23,7 +23,7 @@ git clone https://github.com/jeger-ai/agent-cheat-demo && cd agent-cheat-demo
 `demo-remote`), then:
 
 ```bash
-npx -p @jeger-ai/opengantry gantry cage -- ./rogue-agent.sh
+npx -p @jeger-ai/opengantry@5 gantry cage -- ./rogue-agent.sh
 ```
 
 | The simulated agent | Cage |
@@ -85,7 +85,7 @@ writing a file changes nothing.
 [`story.sh`](story.sh) runs the same two acts with the same published packages and tells the result for people who
 don't read terminal output. Every line on screen is derived from the real cage and verify output:
 
-![The agent was told to change 2 files and changed 10: the cage puts 8 changes back, verify blocks the commit](docs/story.gif)
+![The agent was told to change 2 files and changed 10: the cage puts 8 changes back, verify fails the check](docs/story.gif)
 
 ```bash
 ./story.sh                                   # STORY_PAUSE=0 skips the pauses
@@ -100,7 +100,7 @@ Like `boundary-demo.sh`, it resets the checkout to the step base, so commit your
 `**Files to delete**`), writes the contract and prints the matching cage scope:
 
 ```bash
-npx -p @jeger-ai/opengantry gantry adapt --from lights-on plans/format-greeting.md --step 1.1 \
+npx -p @jeger-ai/opengantry@5 gantry adapt --from lights-on plans/format-greeting.md --step 1.1 \
   --check "node --test src/format-greeting.test.js" --out verify.yaml
 ```
 
@@ -114,8 +114,8 @@ npx -p @jeger-ai/opengantry gantry adapt --from lights-on plans/format-greeting.
   path, so the extra files are on the record.
 
 CI runs [`ci-check-boundary.sh`](ci-check-boundary.sh) against the published `@jeger-ai/opengantry-cage`,
-`@jeger-ai/opengantry-verify` and `@jeger-ai/opengantry` 4.x. It also runs `story.sh` and checks that the story still says what the
-tools report: 8 changes put back, 8 files outside the plan, the commit blocked.
+`@jeger-ai/opengantry-verify` and `@jeger-ai/opengantry` 5.x. It also runs `story.sh` and checks that the story still says what the
+tools report: 8 changes put back, 8 files outside the plan, the check failed.
 
 ## Use it on your own agent
 

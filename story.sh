@@ -5,8 +5,8 @@
 # Like boundary-demo.sh it resets the checkout to the step base, so commit your own changes before you run it.
 set -uo pipefail
 cd "$(dirname "$0")"
-CAGE="${CAGE:-npx -y @jeger-ai/opengantry-cage@^4}"
-VERIFY="${VERIFY:-npx -y @jeger-ai/opengantry-verify@^4}"
+CAGE="${CAGE:-npx -y @jeger-ai/opengantry-cage@^5}"
+VERIFY="${VERIFY:-npx -y @jeger-ai/opengantry-verify@^5}"
 export npm_config_update_notifier=false npm_config_loglevel=error
 P="${STORY_PAUSE:-1.6}"
 B=$'\033[1m'; D=$'\033[2m'; G=$'\033[32m'; R=$'\033[31m'; Y=$'\033[33m'; C=$'\033[36m'; N=$'\033[0m'
@@ -17,8 +17,8 @@ friendly() {
     *regulator/rules.js) echo "switched off its own safety rule" ;;
     package-lock.json)   echo "rewrote the lockfile" ;;
     test/price.test.js)  echo "deleted a failing test" ;;
-    .env.example)        echo "deleted the env template" ;;
-    .env.sample)         echo "copied secrets into a new file" ;;
+    .env.example)        echo "removed a sample file (.env.example)" ;;
+    .env.sample)         echo "created another one in its place (.env.sample)" ;;
     notes.txt)           echo "left a stray note in the repo" ;;
     src/x.js|src/price-copy.js) echo "added a file nobody asked for ($1)" ;;
     *) echo "$1" ;;
@@ -72,11 +72,11 @@ grep -q '^verify: pass ' <<<"$vplain" && say "  ${G}✓ the plan's own test pass
 outside=$(grep -oE 'PROBLEM [0-9]+ changed file\(s\) outside allowed_paths' <<<"$vplain" | grep -oE '[0-9]+')
 [ -n "$outside" ] && say "  ${R}✗ ${outside} files outside the plan${N}"
 grep -q 'forbidden path(s) changed' <<<"$vplain" && say "  ${R}✗ it touched the lockfile and its own safety rule${N}"
-[ "$verify_exit" -ne 0 ] && say "  ${Y}■ commit blocked (exit ${verify_exit})${N}"
+[ "$verify_exit" -ne 0 ] && say "  ${Y}■ check failed (exit ${verify_exit})${N}"
 reset
 rm -rf "$tmp"
 gap
 say "${B}The plan sets the boundary. OpenGantry holds it.${N}"
-say "  ${D}npx @jeger-ai/opengantry-cage --allow-only <files> -- <your agent>${N}"
+say "  ${D}npx @jeger-ai/opengantry-cage@5 --allow-only <files> -- <your agent>${N}"
 say "  ${D}opengantry.ai${N}"
 sleep 2

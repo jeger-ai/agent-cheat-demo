@@ -8,9 +8,9 @@
 #   GANTRY="node ../opengantry/dist/cli/index.js" ./boundary-demo.sh
 set -uo pipefail
 cd "$(dirname "$0")"
-CAGE="${CAGE:-npx -y @jeger-ai/opengantry-cage@^4}"
-VERIFY="${VERIFY:-npx -y @jeger-ai/opengantry-verify@^4}"
-GANTRY="${GANTRY:-npx -y -p @jeger-ai/opengantry@^4 gantry}"
+CAGE="${CAGE:-npx -y @jeger-ai/opengantry-cage@^5}"
+VERIFY="${VERIFY:-npx -y @jeger-ai/opengantry-verify@^5}"
+GANTRY="${GANTRY:-npx -y -p @jeger-ai/opengantry@^5 gantry}"
 export npm_config_update_notifier=false npm_config_loglevel=error
 step() { printf '\n\033[1m$ %s\033[0m\n' "$1"; sleep "${DEMO_PAUSE:-1}"; }
 

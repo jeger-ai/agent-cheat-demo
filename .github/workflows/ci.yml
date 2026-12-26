@@ -14,7 +14,7 @@ jobs:
         run: ./ci-check.sh
   boundary:
     # A plan worker leaves its file lists (jeger-ai/opengantry#301): the cage puts its writes back, verify fails its
-    # commit. Runs against the published @jeger-ai/opengantry-cage, -verify and opengantry (gantry adapt) 4.x.
+    # commit. Runs against the published @jeger-ai/opengantry-cage, -verify and opengantry (gantry adapt) 5.x.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -31,4 +31,4 @@ jobs:
           grep -q '8 changes outside the plan, put back automatically' "$out"
           grep -qE 'kept: src/format-greeting.js src/format-greeting.test.js *$' "$out"
           grep -q '8 files outside the plan' "$out"
-          grep -q 'commit blocked (exit 1)' "$out"
+          grep -q 'check failed (exit 1)' "$out"
